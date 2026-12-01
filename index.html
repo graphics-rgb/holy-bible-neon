@@ -351,6 +351,24 @@ textarea.nt:focus{border-style:solid;border-color:var(--gold);box-shadow:0 0 12p
 @media (max-width:560px){.vbar{gap:4px;padding:6px}.vbar .iconbtn{padding:0 9px;font-size:12.5px;white-space:nowrap;height:36px}.vbar .iconbtn svg{width:16px;height:16px}.vbar .lbl{font-size:12px;padding:0 4px}}
 @media (max-width:560px){header .flogo{display:none}header .logo{display:none}.homesm{display:inline-flex}}
 
+/* save to note */
+.saveprev{max-height:170px;overflow:auto;border-radius:12px}.saveprev .scr{margin:0 0 8px}
+.newnote{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--a) 70%,transparent);background:color-mix(in srgb,var(--a) 7%,transparent);margin-bottom:8px}
+.newnote:focus-within{border-style:solid;box-shadow:var(--glow)}
+.newnote .nnplus{font-size:20px;color:var(--a);text-shadow:0 0 8px var(--a)}
+.newnote input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--txt);font:15px var(--en),var(--ta);height:36px}
+.savedocs{max-height:240px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.savenote{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.savenote .snm{min-width:0;flex:1}.savenote b{display:block;font-size:14.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.savenote small{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
+.savenote .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--dim);flex:none;display:grid;place-items:center;font-size:13px;color:#05060d}
+.savenote.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 10%,transparent)}.savenote.on .box{background:var(--a);border-color:var(--a);box-shadow:0 0 10px var(--a)}
+.nonotes{font-size:13px;color:var(--dim);padding:6px 4px}
+.morelib{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.morelib summary{cursor:pointer;font-size:13px;color:var(--dim);list-style:none}.morelib summary::before{content:"▸ ";color:var(--a)}.morelib[open] summary::before{content:"▾ "}
+.morelib summary span{opacity:.7}
+.savebtns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;position:sticky;bottom:-16px;background:rgba(12,14,30,.96);padding:10px 0 4px}
+.savebtns .iconbtn{height:42px;padding:0 18px;font-size:14px}.savebtns .iconbtn:disabled{opacity:.4;cursor:default;box-shadow:none}
+@media (max-width:560px){.savebtns .iconbtn{flex:1}}
 /* photos in notes */
 .nimg{position:relative;margin:12px 0;border-radius:12px;overflow:hidden;line-height:0;border:1px solid var(--line);background:rgba(0,0,0,.2)}
 .nimg img{width:100%;height:auto;display:block;max-height:70vh;object-fit:contain}
@@ -478,7 +496,7 @@ textarea.nt:focus{border-style:solid;border-color:var(--gold);box-shadow:0 0 12p
 <div class="vbar" id="vbar">
   <span class="lbl" id="vbarLbl"></span>
   <button class="iconbtn" id="vCopy" title="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy</button>
-  <button class="iconbtn" id="vMark" title="Save to a note library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Save</span></button>
+  <button class="iconbtn" id="vMark" title="Save to a note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Save</span></button>
   <button class="iconbtn ver" data-ver="NKJV" title="Open NKJV online">NKJV ↗</button><button class="iconbtn ver" data-ver="NIV" title="Open NIV online">NIV ↗</button>
   <button class="iconbtn" id="vClose" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
@@ -498,18 +516,19 @@ textarea.nt:focus{border-style:solid;border-color:var(--gold);box-shadow:0 0 12p
 </div></div>
 
 <div class="ov" id="ovSave"><div class="pane" style="width:min(560px,100%)">
-  <div class="pane-h"><div style="flex:1"><div class="kick">SAVE TO NOTE LIBRARY</div><div id="saveRef" style="margin-top:6px;font-family:var(--disp);color:var(--a);text-shadow:0 0 6px var(--a)"></div></div><button class="iconbtn" data-close>Cancel</button></div>
-  <div class="pane-b" style="padding:16px">
-    <div id="savePrev" style="margin-bottom:14px"></div>
-    <div class="lab">MY NOTE (OPTIONAL) · என் குறிப்பு</div>
-    <textarea class="nt" id="saveNote" placeholder="Write a thought, prayer or sermon point…"></textarea>
-    <div class="lab" style="margin-top:16px">CHOOSE LIBRARIES · நூலகங்கள்</div>
-    <div id="saveLibs"></div>
-    <div class="newlib"><div class="field"><input id="saveNew" placeholder="+ New library — e.g. Faith, Healing, Promises"></div><button class="iconbtn" id="saveNewBtn">Create</button></div>
-    <div class="lab" style="margin-top:18px">ADD INTO A SERMON NOTE · பிரசங்க குறிப்பு</div>
-    <div id="saveDocs"></div>
-    <div class="newlib"><div class="field"><input id="saveNewDoc" placeholder="+ New sermon note — e.g. Sunday Service: Faith"></div><button class="iconbtn" id="saveNewDocBtn">Create</button></div>
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="iconbtn on" id="saveDone" style="padding:0 22px">Save ✓</button></div>
+  <div class="pane-h"><div style="flex:1;min-width:0"><div class="kick">SAVE TO NOTE · குறிப்பில் சேர்</div><div id="saveRef" style="margin-top:6px;font-family:var(--disp);color:var(--a);text-shadow:0 0 6px var(--a)"></div></div><button class="iconbtn" data-close>Cancel</button></div>
+  <div class="pane-b" style="padding:14px 16px 16px">
+    <div id="savePrev" class="saveprev"></div>
+    <div class="lab" style="margin-top:14px">ADD TO A NOTE · குறிப்பு</div>
+    <div class="newnote"><span class="nnplus">＋</span><input id="saveNewDoc" placeholder="New note — type a title (e.g. Sunday Service)"><button class="iconbtn on" id="saveNewDocBtn">Create</button></div>
+    <div id="saveDocs" class="savedocs"></div>
+    <div class="lab" style="margin-top:14px">MY COMMENT (OPTIONAL) · என் குறிப்பு</div>
+    <textarea class="nt" id="saveNote" placeholder="A thought, prayer or sermon point — added under the verse"></textarea>
+    <details class="morelib" id="saveMore"><summary>Also save to a library <span>(bookmarks)</span></summary>
+      <div id="saveLibs" style="margin-top:8px"></div>
+      <div class="newlib"><div class="field"><input id="saveNew" placeholder="+ New library — e.g. Faith, Healing, Promises"></div><button class="iconbtn" id="saveNewBtn">Create</button></div>
+    </details>
+    <div class="savebtns"><button class="iconbtn" id="saveOpen" disabled>Save &amp; open note</button><button class="iconbtn on" id="saveDone">Save ✓</button></div>
   </div>
 </div></div>
 
@@ -1072,31 +1091,38 @@ function openSave(){
   $('#saveRef').innerHTML=esc(selRef())+' · <span style="font-family:var(--ta);color:var(--b);text-shadow:0 0 6px var(--b)">'+esc(selRef(1))+'</span>';
   $('#savePrev').innerHTML=vRanges(vs).map(([x,y])=>scrHtml(b,c,x,y,true,'both')).join('');
   $('#saveNote').value=vs.length===1?noteOf(b,c,vs[0]):'';
-  const has=st.libs.filter(l=>vs.every(v=>l.items.some(it=>same(it,b,c,v))));
-  saveSel=new Set(has.map(l=>l.id));
-  if(!saveSel.size&&st.libs.length===1)saveSel.add(st.libs[0].id);
-  saveDocSel=new Set();drawSaveLibs();drawSaveDocs();show('#ovSave');
+  saveSel=new Set(st.libs.filter(l=>vs.every(v=>l.items.some(it=>same(it,b,c,v)))).map(l=>l.id));
+  $('#saveMore').open=saveSel.size>0;
+  saveDocSel=new Set();$('#saveNewDoc').value='';drawSaveLibs();drawSaveDocs();show('#ovSave');
+  if(!allDocs().length)setTimeout(()=>{$('#saveNewDoc').value=selRef();$('#saveNewDoc').focus();$('#saveNewDoc').select()},60);
 }
 function drawSaveLibs(){$('#saveLibs').innerHTML=st.libs.map(l=>`<button class="savelib${saveSel.has(l.id)?' on':''}" data-id="${l.id}"><span class="box">${saveSel.has(l.id)?'✓':''}</span><span>${esc(l.name)}</span><span class="ct">${l.items.length}</span></button>`).join('')}
 $('#saveLibs').onclick=e=>{const x=e.target.closest('.savelib');if(!x)return;const id=x.dataset.id;saveSel.has(id)?saveSel.delete(id):saveSel.add(id);drawSaveLibs()};
-function drawSaveDocs(){const ds=allDocs().sort((x,y)=>(y[1].upd||0)-(x[1].upd||0)).slice(0,8);
-  $('#saveDocs').innerHTML=ds.length?ds.map(([l,d])=>`<button class="savelib${saveDocSel.has(d.id)?' on':''}" data-doc="${d.id}"><span class="box">${saveDocSel.has(d.id)?'✓':''}</span><span>📝 ${esc(d.title||'Untitled')}</span><span class="ct">${esc(l.name)}</span></button>`).join(''):'<div style="font-size:12.5px;color:var(--dim);margin:0 0 6px 4px">No sermon notes yet — create one below.</div>'}
+function drawSaveDocs(){const ds=allDocs().sort((x,y)=>(y[1].upd||0)-(x[1].upd||0));
+  $('#saveDocs').innerHTML=ds.length?ds.map(([l,d])=>{const n=(d.html.match(/class="scr"/g)||[]).length;return `<button class="savenote${saveDocSel.has(d.id)?' on':''}" data-doc="${d.id}"><span class="box">${saveDocSel.has(d.id)?'✓':''}</span><span class="snm"><b>📝 ${esc(d.title||'Untitled')}</b><small>${esc([d.date,l.name].filter(Boolean).join(' · '))} · ${n} scripture${n===1?'':'s'}</small></span></button>`}).join(''):'<div class="nonotes">No notes yet — type a title above and tap <b>Create</b>.</div>';
+  const one=saveDocSel.size===1;$('#saveOpen').disabled=!one;}
 $('#saveDocs').onclick=e=>{const x=e.target.closest('[data-doc]');if(!x)return;const id=x.dataset.doc;saveDocSel.has(id)?saveDocSel.delete(id):saveDocSel.add(id);drawSaveDocs()};
-const addDocFromSave=()=>{const t=$('#saveNewDoc').value.trim();if(!t)return;const lid=[...saveSel][0];const l=st.libs.find(x=>x.id===lid)||newLib('Sermon Notes');const d=newDoc(l,t);saveDocSel.add(d.id);$('#saveNewDoc').value='';drawSaveDocs()};
+const notesLib=()=>{const withDocs=st.libs.find(l=>l.items.some(isDoc));return withDocs||newLib('My Notes')};
+const addDocFromSave=()=>{const t=$('#saveNewDoc').value.trim()||selRef();const d=newDoc(notesLib(),t);saveDocSel.add(d.id);$('#saveNewDoc').value='';drawSaveDocs();$('#saveDocs').scrollTop=0;toast('Note created: '+t)};
 $('#saveNewDocBtn').onclick=addDocFromSave;$('#saveNewDoc').onkeydown=e=>{if(e.key==='Enter')addDocFromSave()};
 const addNewFromSave=()=>{const l=newLib($('#saveNew').value);if(!l)return;saveSel.add(l.id);$('#saveNew').value='';drawSaveLibs()};
 $('#saveNewBtn').onclick=addNewFromSave;$('#saveNew').onkeydown=e=>{if(e.key==='Enter')addNewFromSave()};
-$('#saveDone').onclick=()=>{
+function doSave(openAfter){
   const b=st.book,c=st.ch,vs=st.multi.length?st.multi:[st.sel[2]],note=$('#saveNote').value.trim();let removed=0;
+  if(!saveDocSel.size&&!saveSel.size&&!st.libs.some(l=>vs.some(v=>l.items.some(it=>same(it,b,c,v))))){toast('Choose a note, or create a new one');$('#saveNewDoc').focus();return}
   st.libs.forEach(l=>vs.forEach(v=>{const i=l.items.findIndex(it=>same(it,b,c,v));
     if(saveSel.has(l.id)){if(i<0)l.items.unshift({b,c,v,note,t:Date.now()});else if(note||vs.length===1)l.items[i].note=note}
     else if(i>=0){l.items.splice(i,1);removed++}}));
-  const blocks=vRanges(vs).map(([x,y])=>scrHtml(b,c,x,y)+'<p><br></p>').join('');
-  const dnames=[];saveDocSel.forEach(id=>{const[,d]=findDoc(id);if(!d)return;const blank=!d.html||d.html.replace(/<p><br><\/p>/g,'').trim()==='';d.html=(blank?'':d.html)+blocks;d.upd=Date.now();dnames.push('📝 '+d.title)});
+  const blocks=vRanges(vs).map(([x,y])=>scrHtml(b,c,x,y)).join('')+(note?'<p>'+esc(note)+'</p>':'')+'<p><br></p>';
+  const dn=[];saveDocSel.forEach(id=>{const[,d]=findDoc(id);if(!d)return;const blank=!d.html||d.html.replace(/<p><br><\/p>/g,'').trim()==='';d.html=(blank?'':d.html)+blocks;d.upd=Date.now();dn.push(d.title)});
+  if(curDoc&&saveDocSel.has(curDoc)){curDoc=null;const lb=$('#libItems');if(lb)lb.innerHTML=''}
   saveLibs();hide();vs.forEach(refreshMark);updSaveBtn();
-  const names=st.libs.filter(l=>saveSel.has(l.id)).map(l=>l.name).concat(dnames);
-  toast(names.length?'Saved '+(vs.length>1?vs.length+' verses ':'')+'to '+names.join(', '):removed?'Removed from notes':'Not saved');
-};
+  const names=dn.map(t=>'📝 '+t).concat(st.libs.filter(l=>saveSel.has(l.id)).map(l=>l.name));
+  toast(names.length?'Saved to '+names.join(', '):removed?'Removed':'Saved');
+  if(openAfter&&saveDocSel.size===1){const id=[...saveDocSel][0];const[l]=findDoc(id);if(l){curLib=l.id;curDoc=id;drawLibs();show('#ovBm');setTimeout(()=>{const body=$('#edBody');if(body){const last=body.lastElementChild;last&&last.scrollIntoView({block:'end'})}},150)}}
+}
+$('#saveDone').onclick=()=>doSave(false);
+$('#saveOpen').onclick=()=>doSave(true);
 function updSaveBtn(){if(!st.sel)return;const vs=st.multi.length?st.multi:[st.sel[2]];const all=vs.every(v=>libsWith(st.book,st.ch,v).length);$('#vMark span').textContent=all?'Saved ✓':'Save'}
 /* library panel */
 const isDoc=it=>it&&it.type==='doc';
@@ -1505,7 +1531,7 @@ function openSearch(){show('#ovSearch');$('#q').focus();$('#q').select();if($('#
 
 /* ---------- overlays & settings ---------- */
 function show(s){hide();$(s).classList.add('show')}
-function hide(){const _p=document.querySelector('#ovBm .pane');if(typeof drawEditor!=='undefined'&&drawEditor.save&&curDoc&&$('#edBody'))drawEditor.save();$$('.ov').forEach(o=>o.classList.remove('show'))}
+function hide(){if(typeof drawEditor!=='undefined'&&drawEditor.save&&curDoc&&$('#edBody')&&$('#ovBm').classList.contains('show'))drawEditor.save();$$('.ov').forEach(o=>o.classList.remove('show'))}
 $$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))hide()}));
 $('#searchBtn').onclick=openSearch;
 $('#bmBtn').onclick=()=>openLibs();
