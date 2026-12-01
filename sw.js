@@ -1,5 +1,5 @@
 // Holy Bible Neon – offline cache. Change VERSION when you upload a new index.html.
-const VERSION = 'holybible-202611291959';
+const VERSION = 'holybible-202612010811';
 const FILES = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
